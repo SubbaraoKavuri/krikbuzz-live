@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@theme { --color-pitch: #0b1f17; --color-turf: #14352a; --color-chalk: #eef4ea; --color-leather: #c8382f; --color-flood: #f5c542; --color-sky: #6cc4f0; }
+body { background: var(--color-pitch); color: var(--color-chalk); font-family: system-ui, sans-serif; color-scheme: dark; }
+.btn { min-height: 44px; border-radius: 8px; padding: 0 14px; background: var(--color-flood); color: #1a1a1a; font-weight: 600; }
+.btn:disabled { opacity: .5; }
+.input { min-height: 44px; width: 100%; border-radius: 8px; padding: 0 12px; background: var(--color-turf); border: 1px solid #3a5c4f; }
+:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
