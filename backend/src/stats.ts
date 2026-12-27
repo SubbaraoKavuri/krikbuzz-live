@@ -14,9 +14,11 @@ export async function leaderboard(matchId: string) {
 // Every number the AI may use is computed here, from stored balls of the current match cycle.
 export async function matchFacts(matchId: string) {
   const all = await ballsSince(matchId, 0);
-  const last = all.at(-1);
-  if (!last) return null;
-  const balls = all.filter((b) => b.cycle === last.cycle);
+    const last = await lastBall(matchId);
+    if (!last) return null;
+    const rows = await db.ball.findMany({ where: { matchId, cycle: last.cycle }, orderBy: { seq: 'asc' } });
+    const balls = rows.map((r) => r.data as unknown as Ball);
+
   const sum = (key: (b: Ball) => string, value: (b: Ball) => number) => {
     const m: Record<string, number> = {};
     for (const b of balls) m[key(b)] = (m[key(b)] ?? 0) + value(b);
