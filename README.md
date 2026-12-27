@@ -56,6 +56,17 @@ Unit tests for the scoring rules: `npm test`.
 
 Load test with 50 clients: `node --env-file=.env scripts/ws-load-test.js`.
 
+## Admin login
+
+The admin account is created, or its password updated, when the backend starts, using `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
+
+- Locally, set both in `backend/.env`. The template email is `admin@example.com`; replace the template password `change-me`.
+- On Render, set both under **Environment**.
+
+To see your local values (Windows), run `findstr ADMIN_ .env` in the `backend` folder. To reset the password, change the value and restart or redeploy.
+
+The real password is deliberately not written here. Never commit `.env`.
+
 ## API
 
 | Method and path | Access |
