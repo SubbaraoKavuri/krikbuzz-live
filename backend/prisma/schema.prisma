@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model User {
+  id           Int    @id @default(autoincrement())
+  email        String @unique
+  name         String
+  passwordHash String
+  role         String @default("fan")
+  predictions  Prediction[]
+}
+model Match {
+  id      String @id
+  title   String
+  lastSeq Int    @default(0)
+}
+model Ball {
+  matchId    String
+  seq        Int
+  cycle      Int
+  data       Json
+  commentary String?
+  @@id([matchId, seq])
+}
+model Prediction {
+  id      Int    @id @default(autoincrement())
+  userId  Int
+  user    User   @relation(fields: [userId], references: [id])
+  matchId String
+  cycle   Int // the demo loops, so innings+over repeat
+  innings Int
+  over    Int
+  bucket  String
+  points  Int    @default(0)
+  @@unique([userId, matchId, cycle, innings, over])
+}
+model ChatMessage {
+  id      Int      @id @default(autoincrement())
+  matchId String
+  name    String
+  text    String
+  at      DateTime @default(now())
+}
